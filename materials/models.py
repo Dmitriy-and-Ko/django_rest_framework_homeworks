@@ -1,3 +1,29 @@
 from django.db import models
 
-# Create your models here.
+
+class Course(models.Model):
+    title = models.CharField(max_length=200)
+    preview = models.ImageField(upload_to="courses/previews/", blank=True, null=True)
+    description = models.TextField()
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = "Курс"
+        verbose_name_plural = "Курсы"
+
+
+class Lesson(models.Model):
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    preview = models.ImageField(upload_to="lessons/previews/", blank=True, null=True)
+    video_url = models.URLField()
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="lessons")
+
+    def __str__(self):
+        return f"{self.title} ({self.course.title})"
+
+    class Meta:
+        verbose_name = "Урок"
+        verbose_name_plural = "Уроки"
