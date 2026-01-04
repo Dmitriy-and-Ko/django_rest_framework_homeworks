@@ -16,10 +16,12 @@ class Course(models.Model):
 
 class Lesson(models.Model):
     title = models.CharField(max_length=200)
-    description = models.TextField()
+    description = models.TextField(blank=True, null=True)
     preview = models.ImageField(upload_to="lessons/previews/", blank=True, null=True)
-    video_url = models.URLField()
-    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="lessons")
+    video_url = models.URLField(blank=True, null=True)
+    course = models.ForeignKey(
+        Course, on_delete=models.CASCADE, blank=True, null=True, related_name="lessons"
+    )
 
     def __str__(self):
         return f"{self.title} ({self.course.title})"
