@@ -23,10 +23,10 @@ urlpatterns = [
     path("lessons/", LessonListAPIView.as_view(), name="lesson-list"),
     path("lessons/<int:pk>/", LessonRetrieveAPIView.as_view(), name="lesson-get"),
     path(
-        "lesson/update/<int:pk>/", LessonUpdateAPIView.as_view(), name="lesson-update"
+        "lessons/update/<int:pk>/", LessonUpdateAPIView.as_view(), name="lesson-update"
     ),
     path(
-        "lesson/delete/<int:pk>/", LessonDestroyAPIView.as_view(), name="lesson-delete"
+        "lessons/delete/<int:pk>/", LessonDestroyAPIView.as_view(), name="lesson-delete"
     ),
 ]
 
