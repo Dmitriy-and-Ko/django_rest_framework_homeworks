@@ -16,13 +16,29 @@ class LessonSerializer(serializers.ModelSerializer):
         model = Lesson
         fields = "__all__"
 
+# Сериализатор урока для вывода внутри курса
+class LessonInfoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Lesson
+        fields = ("id", "title", "description")
+
 
 class CourseDetailSerializer(serializers.ModelSerializer):
     lessons_count_in_course = SerializerMethodField()
+    lessons_in_course = SerializerMethodField()
 
     def get_lessons_count_in_course(self, course):
         return course.lessons.count()
 
+    def get_lessons_in_course(self, course):
+        lessons = course.lessons.all()
+        return LessonInfoSerializer(lessons, many=True).data
+
     class Meta:
         model = Course
-        fields = ("title", "description", "lessons_count_in_course")
+        fields = ("id",
+            "title",
+            "description",
+            "lessons_count_in_course",
+            "lessons_in_course",
+                  )
