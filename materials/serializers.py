@@ -16,6 +16,7 @@ class LessonSerializer(serializers.ModelSerializer):
         model = Lesson
         fields = "__all__"
 
+
 class CourseDetailSerializer(serializers.ModelSerializer):
     lessons_count_in_course = SerializerMethodField()
 
@@ -25,8 +26,3 @@ class CourseDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
         fields = ("title", "description", "lessons_count_in_course")
-
-
-
-
-

@@ -10,9 +10,9 @@ class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
 
     def get_serializer_class(self):
-        if self.action == "retrieve":         #Если запрос по 1 объекту
+        if self.action == "retrieve":  # Если запрос по 1 объекту
             return CourseDetailSerializer
-        return CourseSerializer                #Если запрос по всем объектам
+        return CourseSerializer  # Если запрос по всем объектам
 
 
 class LessonCreateAPIView(generics.CreateAPIView):

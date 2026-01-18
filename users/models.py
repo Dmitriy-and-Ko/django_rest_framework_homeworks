@@ -3,6 +3,7 @@ from django.db import models
 from django.conf import settings
 from materials.models import Course, Lesson
 
+
 class CustomUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
         if not email:
@@ -24,6 +25,8 @@ class CustomUserManager(BaseUserManager):
             raise ValueError("Superuser must have is_superuser=True.")
 
         return self.create_user(email, password, **extra_fields)
+
+
 # Create your models here.
 class User(AbstractUser):
     username = None
@@ -58,26 +61,20 @@ class User(AbstractUser):
         verbose_name_plural = "Пользователи"
 
 
-
 class Payment(models.Model):
-    CASH = "cash"                       #Переменная CASH
-    TRANSFER = "transfer"               #Переменная TRANSFER
+    CASH = "cash"  # Переменная CASH
+    TRANSFER = "transfer"  # Переменная TRANSFER
 
-    PAYMENT_METHOD_CHOICES = (          #Допустимые способы оплаты
+    PAYMENT_METHOD_CHOICES = (  # Допустимые способы оплаты
         (CASH, "Наличные"),
         (TRANSFER, "Перевод на счет"),
     )
 
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        verbose_name="Пользователь"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, verbose_name="Пользователь"
     )
 
-    payment_date = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name="Дата оплаты"
-    )
+    payment_date = models.DateTimeField(auto_now_add=True, verbose_name="Дата оплаты")
 
     paid_course = models.ForeignKey(
         Course,
@@ -85,7 +82,7 @@ class Payment(models.Model):
         blank=True,
         null=True,
         related_name="payments",
-        verbose_name="Оплаченный курс"
+        verbose_name="Оплаченный курс",
     )
 
     paid_lesson = models.ForeignKey(
@@ -94,17 +91,13 @@ class Payment(models.Model):
         blank=True,
         null=True,
         related_name="payments",
-        verbose_name="Оплаченный урок"
+        verbose_name="Оплаченный урок",
     )
 
-    amount = models.PositiveIntegerField(
-        verbose_name="Сумма оплаты"
-    )
+    amount = models.PositiveIntegerField(verbose_name="Сумма оплаты")
 
     payment_method = models.CharField(
-        max_length=20,
-        choices=PAYMENT_METHOD_CHOICES,
-        verbose_name="Способ оплаты"
+        max_length=20, choices=PAYMENT_METHOD_CHOICES, verbose_name="Способ оплаты"
     )
 
     def __str__(self):
