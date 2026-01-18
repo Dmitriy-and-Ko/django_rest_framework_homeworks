@@ -16,11 +16,16 @@ Including another URLconf
 """
 
 from xml.etree.ElementInclude import include
-
+from rest_framework.routers import DefaultRouter
 from django.contrib import admin
 from django.urls import path, include
+from users.views import PaymentViewSet
+
+router = DefaultRouter()
+router.register(r"payments", PaymentViewSet, basename="payments")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("materials/", include("materials.urls", namespace="materials")),
+    path("", include(router.urls)),
 ]

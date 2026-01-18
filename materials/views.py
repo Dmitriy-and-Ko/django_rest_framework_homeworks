@@ -8,6 +8,7 @@ from .serializers import CourseSerializer, LessonSerializer, CourseDetailSeriali
 # Create your views here.
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
+    filterset_fields = ('title',)
 
     def get_serializer_class(self):
         if self.action == "retrieve":  # Если запрос по 1 объекту
