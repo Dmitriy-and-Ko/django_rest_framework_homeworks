@@ -2,13 +2,17 @@ from django.shortcuts import render
 
 from rest_framework import viewsets, generics
 from .models import Course, Lesson
-from .serializers import CourseSerializer, LessonSerializer
+from .serializers import CourseSerializer, LessonSerializer, CourseDetailSerializer
 
 
 # Create your views here.
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
-    serializer_class = CourseSerializer
+
+    def get_serializer_class(self):
+        if self.action == "retrieve":         #Если запрос по 1 объекту
+            return CourseDetailSerializer
+        return CourseSerializer                #Если запрос по всем объектам
 
 
 class LessonCreateAPIView(generics.CreateAPIView):
