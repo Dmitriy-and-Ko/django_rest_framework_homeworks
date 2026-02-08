@@ -16,6 +16,7 @@ class LessonSerializer(serializers.ModelSerializer):
         model = Lesson
         fields = "__all__"
 
+
 # Сериализатор урока для вывода внутри курса
 class LessonInfoSerializer(serializers.ModelSerializer):
     class Meta:
@@ -36,9 +37,10 @@ class CourseDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = ("id",
+        fields = (
+            "id",
             "title",
             "description",
             "lessons_count_in_course",
             "lessons_in_course",
-                  )
+        )

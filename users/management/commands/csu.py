@@ -5,9 +5,10 @@ from users.models import User
 
 class Command(BaseCommand):
     """
-        Кастомная команда для создания суперпользователя (админа)
-        Запуск: python manage.py csu
-        """
+    Кастомная команда для создания суперпользователя (админа)
+    Запуск: python manage.py csu
+    """
+
     def handle(self, *args, **options):
 
         # Создаем пользователя с email

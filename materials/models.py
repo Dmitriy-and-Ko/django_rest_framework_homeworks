@@ -1,10 +1,23 @@
 from django.db import models
 
+from django.conf import settings
+
 
 class Course(models.Model):
     title = models.CharField(max_length=200)
     preview = models.ImageField(upload_to="courses/previews/", blank=True, null=True)
     description = models.TextField()
+
+    """Всегда используйте settings.AUTH_USER_MODEL при создании связей с пользователем."""
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name="Владелец",
+        help_text="Укажите владельца курса",
+    )
 
     def __str__(self):
         return self.title
@@ -21,6 +34,17 @@ class Lesson(models.Model):
     video_url = models.URLField(blank=True, null=True)
     course = models.ForeignKey(
         Course, on_delete=models.CASCADE, blank=True, null=True, related_name="lessons"
+    )
+
+    """Всегда используйте settings.AUTH_USER_MODEL при создании связей с пользователем."""
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name="Владелец",
+        help_text="Укажите владельца урока",
     )
 
     def __str__(self):

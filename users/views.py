@@ -6,7 +6,9 @@ from users.models import Payment, User
 from users.serializers import PaymentSerializer, UserSerializer
 from rest_framework import viewsets
 from rest_framework.generics import CreateAPIView
+
 # Create your views here.
+
 
 class PaymentViewSet(viewsets.ModelViewSet):
     queryset = Payment.objects.all()
@@ -15,6 +17,7 @@ class PaymentViewSet(viewsets.ModelViewSet):
     filter_backends = [DjangoFilterBackend, filters.OrderingFilter]
     filterset_fields = ("paid_course", "paid_lesson", "payment_method")
     ordering_fields = ("payment_date",)
+
 
 class UserCreateAPIView(CreateAPIView):
     serializer_class = UserSerializer
