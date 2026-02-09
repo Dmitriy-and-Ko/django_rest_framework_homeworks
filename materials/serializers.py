@@ -9,6 +9,10 @@ class CourseSerializer(serializers.ModelSerializer):
         model = Course
         fields = "__all__"
 
+        """ Поле owner скрываем. Чтобы пользователь не мог его передать вручную"""
+
+        read_only_fields = ("owner",)
+
 
 class LessonSerializer(serializers.ModelSerializer):
 
@@ -16,8 +20,13 @@ class LessonSerializer(serializers.ModelSerializer):
         model = Lesson
         fields = "__all__"
 
+        """ Поле owner скрываем. Чтобы пользователь не мог его передать вручную"""
 
-# Сериализатор урока для вывода внутри курса
+        read_only_fields = ("owner",)
+
+
+"""Сериализатор урока для вывода внутри курса"""
+
 class LessonInfoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Lesson
