@@ -4,8 +4,8 @@ from rest_framework import viewsets, generics
 from rest_framework.permissions import IsAuthenticated
 
 from users.permissions import IsModer, IsOwner
-from .models import Course, Lesson
-from .serializers import CourseSerializer, LessonSerializer, CourseDetailSerializer
+from .models import Course, Lesson, Subscription
+from .serializers import CourseSerializer, LessonSerializer, CourseDetailSerializer, SubscriptionSerializer
 
 
 # Create your views here.
@@ -135,3 +135,39 @@ class LessonDestroyAPIView(generics.DestroyAPIView):
         # Если пользователь не модератор, возвращаем только те уроки,
         # где он является владельцем (owner = текущий пользователь)
         return Lesson.objects.filter(owner=user)  # Обычный пользователь видит только свои уроки
+
+
+"""Нужен для создания подписки"""
+
+class SubscriptionCreateAPIView(generics.CreateAPIView):
+    serializer_class = SubscriptionSerializer
+    queryset = Subscription.objects.all()
+
+
+"""Показывает список подписок"""
+
+class SubscriptionListAPIView(generics.ListAPIView):
+    serializer_class = SubscriptionSerializer
+    queryset = Subscription.objects.all()
+
+
+"""Показывает обладателя  подписки и курс подписки"""
+
+class SubscriptionRetrieveAPIView(generics.RetrieveAPIView):
+    serializer_class = SubscriptionSerializer
+    queryset = Subscription.objects.all()
+
+
+"""Нужен, для обновления, редактирования подписки"""
+
+class SubscriptionUpdateAPIView(generics.UpdateAPIView):
+    serializer_class = SubscriptionSerializer
+    queryset = Subscription.objects.all()
+
+
+"""Нужен, для удаления подписки"""
+
+class SubscriptionDestroyAPIView(generics.DestroyAPIView):
+    queryset = Subscription.objects.all()
+    serializer_class = SubscriptionSerializer
+

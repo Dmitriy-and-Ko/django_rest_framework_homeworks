@@ -62,6 +62,10 @@ class CourseDetailSerializer(serializers.ModelSerializer):
             "lessons_count_in_course",
             "lessons_in_course",
         )
+
+
+"""Сериализатор для подписки"""
+
 class SubscriptionSerializer(serializers.ModelSerializer):
 
     class Meta:
