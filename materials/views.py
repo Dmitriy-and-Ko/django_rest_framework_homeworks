@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAuthenticated
 
 from users.permissions import IsModer, IsOwner
 from .models import Course, Lesson, Subscription
-from .paginators import LessonPaginator
+from .paginators import CustomPaginator
 from .serializers import CourseSerializer, LessonSerializer, CourseDetailSerializer, SubscriptionSerializer
 
 
@@ -13,6 +13,7 @@ from .serializers import CourseSerializer, LessonSerializer, CourseDetailSeriali
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
     filterset_fields = ("title",)
+    pagination_class = CustomPaginator
 
     def get_serializer_class(self):
         if self.action == "retrieve":  # Если запрос по 1 объекту
@@ -63,7 +64,7 @@ class LessonCreateAPIView(generics.CreateAPIView):
 class LessonListAPIView(generics.ListAPIView):
     serializer_class = LessonSerializer
     queryset = Lesson.objects.all()
-    pagination_class = LessonPaginator
+    pagination_class = CustomPaginator
 
     def get_queryset(self):
         # Получаем текущего пользователя, который делает запрос
