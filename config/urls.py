@@ -29,5 +29,5 @@ urlpatterns = [
     path("materials/", include("materials.urls", namespace="materials")),
     path("", include(router.urls)),
     path("users/", include("users.urls", namespace="users")),
-    path("subscription/", include("materials.urls"), namespace="subscription")
+    path("subscription/", include("materials.urls", namespace="subscription"))
 ]

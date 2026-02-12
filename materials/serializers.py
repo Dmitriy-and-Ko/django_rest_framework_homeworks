@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from rest_framework.serializers import SerializerMethodField
-from materials.models import Course, Lesson
+from materials.models import Course, Lesson, Subscription
 from materials.validators import OnlyYoutubeValidator
 
 
@@ -62,3 +62,8 @@ class CourseDetailSerializer(serializers.ModelSerializer):
             "lessons_count_in_course",
             "lessons_in_course",
         )
+class SubscriptionSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Subscription
+        fields = "__all__"
