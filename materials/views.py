@@ -1,12 +1,14 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 
 from rest_framework import viewsets, generics
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 
 from users.permissions import IsModer, IsOwner
 from .models import Course, Lesson, Subscription
 from .paginators import CustomPaginator
 from .serializers import CourseSerializer, LessonSerializer, CourseDetailSerializer, SubscriptionSerializer
+from rest_framework.views import APIView
 
 
 # Create your views here.
@@ -140,37 +142,68 @@ class LessonDestroyAPIView(generics.DestroyAPIView):
         return Lesson.objects.filter(owner=user)  # Обычный пользователь видит только свои уроки
 
 
-"""Нужен для создания подписки"""
+# """Нужен для создания подписки"""
+#
+# class SubscriptionCreateAPIView(generics.CreateAPIView):
+#     serializer_class = SubscriptionSerializer
+#     queryset = Subscription.objects.all()
+#
+#
+# """Показывает список подписок"""
+#
+# class SubscriptionListAPIView(generics.ListAPIView):
+#     serializer_class = SubscriptionSerializer
+#     queryset = Subscription.objects.all()
+#
+#
+# """Показывает обладателя  подписки и курс подписки"""
+#
+# class SubscriptionRetrieveAPIView(generics.RetrieveAPIView):
+#     serializer_class = SubscriptionSerializer
+#     queryset = Subscription.objects.all()
+#
+#
+# """Нужен, для обновления, редактирования подписки"""
+#
+# class SubscriptionUpdateAPIView(generics.UpdateAPIView):
+#     serializer_class = SubscriptionSerializer
+#     queryset = Subscription.objects.all()
+#
+#
+# """Нужен, для удаления подписки"""
+#
+# class SubscriptionDestroyAPIView(generics.DestroyAPIView):
+#     queryset = Subscription.objects.all()
+#     serializer_class = SubscriptionSerializer
 
-class SubscriptionCreateAPIView(generics.CreateAPIView):
-    serializer_class = SubscriptionSerializer
-    queryset = Subscription.objects.all()
+class SubscriptionToggleAPIView(APIView):
+    permission_classes = [IsAuthenticated]
 
+    def post(self, request, *args, **kwargs):
+        user = request.user
+        course_id = request.data.get("course")
 
-"""Показывает список подписок"""
+        # Проверка курса
+        course_item = get_object_or_404(Course, id=course_id)
 
-class SubscriptionListAPIView(generics.ListAPIView):
-    serializer_class = SubscriptionSerializer
-    queryset = Subscription.objects.all()
+        # Ищем подписку
+        subs_item = Subscription.objects.filter(
+            user=user,
+            course=course_item
+        )
 
+        # Если есть — удаляем
+        if subs_item.exists():
+            subs_item.delete()
+            message = "подписка удалена"
 
-"""Показывает обладателя  подписки и курс подписки"""
+        # Если нет — создаём
+        else:
+            Subscription.objects.create(
+                user=user,
+                course=course_item
+            )
+            message = "подписка добавлена"
 
-class SubscriptionRetrieveAPIView(generics.RetrieveAPIView):
-    serializer_class = SubscriptionSerializer
-    queryset = Subscription.objects.all()
-
-
-"""Нужен, для обновления, редактирования подписки"""
-
-class SubscriptionUpdateAPIView(generics.UpdateAPIView):
-    serializer_class = SubscriptionSerializer
-    queryset = Subscription.objects.all()
-
-
-"""Нужен, для удаления подписки"""
-
-class SubscriptionDestroyAPIView(generics.DestroyAPIView):
-    queryset = Subscription.objects.all()
-    serializer_class = SubscriptionSerializer
+        return Response({"message": message})
 

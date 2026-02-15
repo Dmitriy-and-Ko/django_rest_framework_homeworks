@@ -9,6 +9,9 @@ class CourseSerializer(serializers.ModelSerializer):
     title = serializers.CharField(validators=[OnlyYoutubeValidator(field='title')])
     description = serializers.CharField(validators=[OnlyYoutubeValidator(field='description')])
 
+    is_subscribed = SerializerMethodField()
+
+
     class Meta:
         model = Course
         fields = "__all__"
@@ -17,6 +20,16 @@ class CourseSerializer(serializers.ModelSerializer):
         """ Поле owner скрываем. Чтобы пользователь не мог его передать вручную"""
 
         read_only_fields = ("owner",)
+
+    def get_is_subscribed(self, obj):
+        request = self.context.get("request")
+        if not request or request.user.is_anonymous:
+            return False
+
+        return Subscription.objects.filter(
+            user=request.user,
+            course=obj
+        ).exists()
 
 
 class LessonSerializer(serializers.ModelSerializer):
@@ -45,6 +58,17 @@ class LessonInfoSerializer(serializers.ModelSerializer):
 class CourseDetailSerializer(serializers.ModelSerializer):
     lessons_count_in_course = SerializerMethodField()
     lessons_in_course = SerializerMethodField()
+    is_subscribed = SerializerMethodField()
+
+    def get_is_subscribed(self, obj):
+        request = self.context.get("request")
+        if not request or request.user.is_anonymous:
+            return False
+
+        return Subscription.objects.filter(
+            user=request.user,
+            course=obj
+        ).exists()
 
     def get_lessons_count_in_course(self, course):
         return course.lessons.count()
@@ -61,6 +85,7 @@ class CourseDetailSerializer(serializers.ModelSerializer):
             "description",
             "lessons_count_in_course",
             "lessons_in_course",
+            "is_subscribed",
         )
 
 
