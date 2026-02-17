@@ -28,7 +28,6 @@ urlpatterns = [
     path(
         "lessons/delete/<int:pk>/", LessonDestroyAPIView.as_view(), name="lesson-delete"
     ),
-
     path(
         "subscription/toggle/",
         SubscriptionToggleAPIView.as_view(),

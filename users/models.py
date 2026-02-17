@@ -71,7 +71,10 @@ class Payment(models.Model):
     )
 
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, verbose_name="Пользователь"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        verbose_name="Пользователь",
+        help_text="Укажите пользователя",
     )
 
     payment_date = models.DateTimeField(auto_now_add=True, verbose_name="Дата оплаты")
@@ -94,10 +97,28 @@ class Payment(models.Model):
         verbose_name="Оплаченный урок",
     )
 
-    amount = models.PositiveIntegerField(verbose_name="Сумма оплаты")
+    amount = models.PositiveIntegerField(
+        verbose_name="Сумма оплаты", help_text="Укажите сумму оплаты"
+    )
 
     payment_method = models.CharField(
         max_length=20, choices=PAYMENT_METHOD_CHOICES, verbose_name="Способ оплаты"
+    )
+
+    session_id = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True,
+        verbose_name="Id сессии",
+        help_text="Укажите Id сессии",
+    )
+
+    link = models.URLField(
+        max_length=500,
+        blank=True,
+        null=True,
+        verbose_name="Ссылка на оплату",
+        help_text="Укажите ссылку на оплату",
     )
 
     def __str__(self):
