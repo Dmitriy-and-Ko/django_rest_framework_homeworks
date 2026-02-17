@@ -9,6 +9,7 @@ class CourseSerializer(serializers.ModelSerializer):
     title = serializers.CharField(validators=[OnlyYoutubeValidator(field='title')])
     description = serializers.CharField(validators=[OnlyYoutubeValidator(field='description')])
 
+    # вычисляем значение подписки на курс
     is_subscribed = SerializerMethodField()
 
 
@@ -21,10 +22,48 @@ class CourseSerializer(serializers.ModelSerializer):
 
         read_only_fields = ("owner",)
 
+
     def get_is_subscribed(self, obj):
+        """
+            Метод вычисляет, подписан ли текущий пользователь на данный курс.
+
+            Аргументы:
+                obj: экземпляр модели Course (один курс, который сериализуется)
+
+            Возвращает:
+                True, если подписка существует
+                False, если подписки нет или пользователь не авторизован
+            """
+
+        # -------------------------------
+        # 1. Получаем объект запроса
+        # -------------------------------
+        # context — это словарь, который передаётся в сериализатор при его создании.
+        # Обычно содержит request, view и format.
+        # self.context.get("request") безопасно вернёт None, если request не передан
+
         request = self.context.get("request")
+
+        # -------------------------------
+        # 2. Проверяем авторизацию пользователя
+        # -------------------------------
+        # Если request не передан или пользователь гость (AnonymousUser),
+        # подписки быть не может, поэтому сразу возвращаем False
+
         if not request or request.user.is_anonymous:
             return False
+
+        # -------------------------------
+        # 3. Проверяем существование подписки
+        # -------------------------------
+        # Subscription.objects.filter(...) создаёт QuerySet с фильтром по двум условиям:
+        # 1) user = текущий пользователь
+        # 2) course = текущий курс (obj)
+        #
+        # .exists() возвращает True, если хотя бы одна запись найдена, иначе False
+        #
+        # Таким образом, результат True означает, что пользователь подписан на курс,
+        # а False — что подписки нет
 
         return Subscription.objects.filter(
             user=request.user,
@@ -71,9 +110,15 @@ class CourseDetailSerializer(serializers.ModelSerializer):
         ).exists()
 
     def get_lessons_count_in_course(self, course):
+
+        """Считает количество уроков в курсе"""
+
         return course.lessons.count()
 
     def get_lessons_in_course(self, course):
+
+        """Метод возвращает список уроков в курсе"""
+
         lessons = course.lessons.all()
         return LessonInfoSerializer(lessons, many=True).data
 

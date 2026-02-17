@@ -88,12 +88,16 @@ class LessonRetrieveAPIView(generics.RetrieveAPIView):
     queryset = Lesson.objects.all()
     permission_classes = (IsAuthenticated, IsModer | IsOwner)
 
+    """Метод get_queryset пороверяет состоит ли пользаватель в группе модераторов, если да, то возвращаем все уроки
+    если нет, то только собстветтые уроки пользавателя"""
+
     def get_queryset(self):
         # Получаем текущего пользователя, который делает запрос
         user = self.request.user
 
         # Проверяем, состоит ли пользователь в группе "moders" (модераторы)
         # Если да, то возвращаем все уроки без фильтрации
+        # exists() - Метод QuerySet, который проверяет, есть ли хотя бы одна запись
         if user.groups.filter(name="moders").exists():
             return Lesson.objects.all()  # Модератор видит все уроки
 
@@ -142,48 +146,20 @@ class LessonDestroyAPIView(generics.DestroyAPIView):
         return Lesson.objects.filter(owner=user)  # Обычный пользователь видит только свои уроки
 
 
-# """Нужен для создания подписки"""
-#
-# class SubscriptionCreateAPIView(generics.CreateAPIView):
-#     serializer_class = SubscriptionSerializer
-#     queryset = Subscription.objects.all()
-#
-#
-# """Показывает список подписок"""
-#
-# class SubscriptionListAPIView(generics.ListAPIView):
-#     serializer_class = SubscriptionSerializer
-#     queryset = Subscription.objects.all()
-#
-#
-# """Показывает обладателя  подписки и курс подписки"""
-#
-# class SubscriptionRetrieveAPIView(generics.RetrieveAPIView):
-#     serializer_class = SubscriptionSerializer
-#     queryset = Subscription.objects.all()
-#
-#
-# """Нужен, для обновления, редактирования подписки"""
-#
-# class SubscriptionUpdateAPIView(generics.UpdateAPIView):
-#     serializer_class = SubscriptionSerializer
-#     queryset = Subscription.objects.all()
-#
-#
-# """Нужен, для удаления подписки"""
-#
-# class SubscriptionDestroyAPIView(generics.DestroyAPIView):
-#     queryset = Subscription.objects.all()
-#     serializer_class = SubscriptionSerializer
 
 class SubscriptionToggleAPIView(APIView):
+    # Доступ только для авторизованных пользователей
     permission_classes = [IsAuthenticated]
 
     def post(self, request, *args, **kwargs):
+
+        # Получаем текущего пользователя из запроса
         user = request.user
+        # Получаем id курса из тела запроса (request.data)
         course_id = request.data.get("course")
 
-        # Проверка курса
+        # Проверяем, существует ли курс с таким id
+        # Если нет — вернётся ошибка 404
         course_item = get_object_or_404(Course, id=course_id)
 
         # Ищем подписку
@@ -205,5 +181,6 @@ class SubscriptionToggleAPIView(APIView):
             )
             message = "подписка добавлена"
 
+        # Возвращаем ответ с сообщением
         return Response({"message": message})
 
