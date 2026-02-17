@@ -28,22 +28,12 @@ urlpatterns = [
     path(
         "lessons/delete/<int:pk>/", LessonDestroyAPIView.as_view(), name="lesson-delete"
     ),
-    # path(
-    #     "subscription/create/", SubscriptionCreateAPIView.as_view(), name="subscription-create"
-    # ),
-    # path(
-    #     "subscription/", SubscriptionListAPIView.as_view(), name="subscription-list"
-    # ),
-    # path(
-    #     "subscription/<int:pk>/", SubscriptionRetrieveAPIView.as_view(), name="subscription-get"
-    # ),
-    # path(
-    #     "subscription/update/<int:pk>/", SubscriptionUpdateAPIView.as_view(), name="subscription-update"
-    # ),
-    # path(
-    #     "subscription/delete/<int:pk>/", SubscriptionDestroyAPIView.as_view(), name="subscription-delete"
-    # ),
-    path("subscription/toggle/", SubscriptionToggleAPIView.as_view(), name="subscription-toggle",)
+
+    path(
+        "subscription/toggle/",
+        SubscriptionToggleAPIView.as_view(),
+        name="subscription-toggle",
+    ),
 ]
 
 urlpatterns += router.urls

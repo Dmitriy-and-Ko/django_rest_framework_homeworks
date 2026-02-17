@@ -6,34 +6,33 @@ from materials.validators import OnlyYoutubeValidator
 
 class CourseSerializer(serializers.ModelSerializer):
     # Поля title и description проверяем валидатором OnlyYoutubeValidator
-    title = serializers.CharField(validators=[OnlyYoutubeValidator(field='title')])
-    description = serializers.CharField(validators=[OnlyYoutubeValidator(field='description')])
+    title = serializers.CharField(validators=[OnlyYoutubeValidator(field="title")])
+    description = serializers.CharField(
+        validators=[OnlyYoutubeValidator(field="description")]
+    )
 
     # вычисляем значение подписки на курс
     is_subscribed = SerializerMethodField()
-
 
     class Meta:
         model = Course
         fields = "__all__"
 
-
         """ Поле owner скрываем. Чтобы пользователь не мог его передать вручную"""
 
         read_only_fields = ("owner",)
 
-
     def get_is_subscribed(self, obj):
         """
-            Метод вычисляет, подписан ли текущий пользователь на данный курс.
+        Метод вычисляет, подписан ли текущий пользователь на данный курс.
 
-            Аргументы:
-                obj: экземпляр модели Course (один курс, который сериализуется)
+        Аргументы:
+            obj: экземпляр модели Course (один курс, который сериализуется)
 
-            Возвращает:
-                True, если подписка существует
-                False, если подписки нет или пользователь не авторизован
-            """
+        Возвращает:
+            True, если подписка существует
+            False, если подписки нет или пользователь не авторизован
+        """
 
         # -------------------------------
         # 1. Получаем объект запроса
@@ -65,21 +64,19 @@ class CourseSerializer(serializers.ModelSerializer):
         # Таким образом, результат True означает, что пользователь подписан на курс,
         # а False — что подписки нет
 
-        return Subscription.objects.filter(
-            user=request.user,
-            course=obj
-        ).exists()
+        return Subscription.objects.filter(user=request.user, course=obj).exists()
 
 
 class LessonSerializer(serializers.ModelSerializer):
     # Поля title и description проверяем валидатором OnlyYoutubeValidator
-    title = serializers.CharField(validators=[OnlyYoutubeValidator(field='title')])
-    description = serializers.CharField(validators=[OnlyYoutubeValidator(field='description')])
+    title = serializers.CharField(validators=[OnlyYoutubeValidator(field="title")])
+    description = serializers.CharField(
+        validators=[OnlyYoutubeValidator(field="description")]
+    )
 
     class Meta:
         model = Lesson
         fields = "__all__"
-
 
         """ Поле owner скрываем. Чтобы пользователь не мог его передать вручную"""
 
@@ -87,6 +84,7 @@ class LessonSerializer(serializers.ModelSerializer):
 
 
 """Сериализатор урока для вывода внутри курса"""
+
 
 class LessonInfoSerializer(serializers.ModelSerializer):
     class Meta:
@@ -104,19 +102,14 @@ class CourseDetailSerializer(serializers.ModelSerializer):
         if not request or request.user.is_anonymous:
             return False
 
-        return Subscription.objects.filter(
-            user=request.user,
-            course=obj
-        ).exists()
+        return Subscription.objects.filter(user=request.user, course=obj).exists()
 
     def get_lessons_count_in_course(self, course):
-
         """Считает количество уроков в курсе"""
 
         return course.lessons.count()
 
     def get_lessons_in_course(self, course):
-
         """Метод возвращает список уроков в курсе"""
 
         lessons = course.lessons.all()
@@ -135,6 +128,7 @@ class CourseDetailSerializer(serializers.ModelSerializer):
 
 
 """Сериализатор для подписки"""
+
 
 class SubscriptionSerializer(serializers.ModelSerializer):
 

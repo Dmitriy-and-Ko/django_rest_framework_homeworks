@@ -63,7 +63,7 @@ class Subscription(models.Model):
         blank=True,
         verbose_name="Владелец подписки",
         help_text="Укажите владельца подписки",
-                             )
+    )
 
     course = models.ForeignKey(
         Course,
@@ -80,4 +80,4 @@ class Subscription(models.Model):
     class Meta:
         verbose_name = "Подписка"
         verbose_name_plural = "Подписки"
-        unique_together = ('user', 'course')
+        unique_together = ("user", "course")

@@ -7,7 +7,12 @@ from rest_framework.response import Response
 from users.permissions import IsModer, IsOwner
 from .models import Course, Lesson, Subscription
 from .paginators import CustomPaginator
-from .serializers import CourseSerializer, LessonSerializer, CourseDetailSerializer, SubscriptionSerializer
+from .serializers import (
+    CourseSerializer,
+    LessonSerializer,
+    CourseDetailSerializer,
+    SubscriptionSerializer,
+)
 from rest_framework.views import APIView
 
 
@@ -50,6 +55,7 @@ class CourseViewSet(viewsets.ModelViewSet):
         # Иначе — фильтруем по владельцу
         return Course.objects.filter(owner=user)
 
+
 class LessonCreateAPIView(generics.CreateAPIView):
     serializer_class = LessonSerializer
     queryset = Lesson.objects.all()
@@ -62,6 +68,7 @@ class LessonCreateAPIView(generics.CreateAPIView):
 
 
 """Показывает список уроков"""
+
 
 class LessonListAPIView(generics.ListAPIView):
     serializer_class = LessonSerializer
@@ -79,9 +86,13 @@ class LessonListAPIView(generics.ListAPIView):
 
         # Если пользователь не модератор, возвращаем только те уроки,
         # где он является владельцем (owner = текущий пользователь)
-        return Lesson.objects.filter(owner=user)  # Обычный пользователь видит только свои уроки
+        return Lesson.objects.filter(
+            owner=user
+        )  # Обычный пользователь видит только свои уроки
+
 
 """Показывает один урок"""
+
 
 class LessonRetrieveAPIView(generics.RetrieveAPIView):
     serializer_class = LessonSerializer
@@ -103,9 +114,13 @@ class LessonRetrieveAPIView(generics.RetrieveAPIView):
 
         # Если пользователь не модератор, возвращаем только его урок,
         # где он является владельцем (owner = текущий пользователь)
-        return Lesson.objects.filter(owner=user)  # Обычный пользователь видит только свой урок
+        return Lesson.objects.filter(
+            owner=user
+        )  # Обычный пользователь видит только свой урок
+
 
 """Нужен, для обновления, редактирования урока"""
+
 
 class LessonUpdateAPIView(generics.UpdateAPIView):
     serializer_class = LessonSerializer
@@ -123,9 +138,13 @@ class LessonUpdateAPIView(generics.UpdateAPIView):
 
         # Если пользователь не модератор, возвращаем только те уроки,
         # где он является владельцем (owner = текущий пользователь)
-        return Lesson.objects.filter(owner=user)  # Обычный пользователь видит только свои уроки
+        return Lesson.objects.filter(
+            owner=user
+        )  # Обычный пользователь видит только свои уроки
+
 
 """Нужен, для удаления урока"""
+
 
 class LessonDestroyAPIView(generics.DestroyAPIView):
     queryset = Lesson.objects.all()
@@ -143,8 +162,9 @@ class LessonDestroyAPIView(generics.DestroyAPIView):
 
         # Если пользователь не модератор, возвращаем только те уроки,
         # где он является владельцем (owner = текущий пользователь)
-        return Lesson.objects.filter(owner=user)  # Обычный пользователь видит только свои уроки
-
+        return Lesson.objects.filter(
+            owner=user
+        )  # Обычный пользователь видит только свои уроки
 
 
 class SubscriptionToggleAPIView(APIView):
@@ -163,10 +183,7 @@ class SubscriptionToggleAPIView(APIView):
         course_item = get_object_or_404(Course, id=course_id)
 
         # Ищем подписку
-        subs_item = Subscription.objects.filter(
-            user=user,
-            course=course_item
-        )
+        subs_item = Subscription.objects.filter(user=user, course=course_item)
 
         # Если есть — удаляем
         if subs_item.exists():
@@ -175,12 +192,8 @@ class SubscriptionToggleAPIView(APIView):
 
         # Если нет — создаём
         else:
-            Subscription.objects.create(
-                user=user,
-                course=course_item
-            )
+            Subscription.objects.create(user=user, course=course_item)
             message = "подписка добавлена"
 
         # Возвращаем ответ с сообщением
         return Response({"message": message})
-
