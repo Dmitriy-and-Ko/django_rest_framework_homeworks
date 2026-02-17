@@ -7,7 +7,11 @@ from users.serializers import PaymentSerializer, UserSerializer
 from rest_framework import viewsets
 from rest_framework.generics import CreateAPIView
 
-from users.services import create_stripe_price, create_stripe_session, create_stripe_product
+from users.services import (
+    create_stripe_price,
+    create_stripe_session,
+    create_stripe_product,
+)
 
 
 # Create your views here.
@@ -35,22 +39,21 @@ class UserCreateAPIView(CreateAPIView):
 
 class PaymentCreateAPIView(CreateAPIView):
 
-
     serializer_class = PaymentSerializer
     queryset = Payment.objects.all()
 
     def perform_create(self, serializer):
         """
-                   Переопределяем создание объекта Payment.
+        Переопределяем создание объекта Payment.
 
-                   Здесь:
-                   1. Создаём запись платежа в БД
-                   2. Создаём продукт в Stripe
-                   3. Создаём цену
-                   4. Создаём Checkout Session (ссылку на оплату)
-                   5. Сохраняем session_id и ссылку на оплату
+        Здесь:
+        1. Создаём запись платежа в БД
+        2. Создаём продукт в Stripe
+        3. Создаём цену
+        4. Создаём Checkout Session (ссылку на оплату)
+        5. Сохраняем session_id и ссылку на оплату
 
-                   """
+        """
         # Создаём платеж, автоматически подставляя текущего пользователя
         payment = serializer.save(user=self.request.user)
 
@@ -69,4 +72,3 @@ class PaymentCreateAPIView(CreateAPIView):
         payment.session_id = session_id
         payment.link = payment_link
         payment.save()
-

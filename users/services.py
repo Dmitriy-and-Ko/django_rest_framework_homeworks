@@ -5,7 +5,6 @@ stripe.api_key = STRIPE_API_KEY
 
 
 def create_stripe_price(amount, product_id):
-
     """Создаёт цену в страйпе"""
 
     price = stripe.Price.create(
@@ -17,17 +16,14 @@ def create_stripe_price(amount, product_id):
 
 
 def create_stripe_session(price_id):
-
     """Создаёт сессию на оплату в страйпе"""
 
     session = stripe.checkout.Session.create(
-
         # URL куда пользователь попадёт после успешной оплаты
         success_url="http://localhost:8000/",
         # Что покупает пользователь
         line_items=[
-            {"price": price_id, # ID цены в Stripe
-             "quantity": 1}     # Количество
+            {"price": price_id, "quantity": 1}  # ID цены в Stripe  # Количество
         ],
         mode="payment",
     )
