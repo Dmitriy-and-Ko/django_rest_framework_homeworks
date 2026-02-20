@@ -1,9 +1,10 @@
-from django.shortcuts import render, get_object_or_404
 
 from rest_framework import viewsets, generics
+from rest_framework.generics import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from materials.tasks import send_course_update_information
 from users.permissions import IsModer, IsOwner
 from .models import Course, Lesson, Subscription
 from .paginators import CustomPaginator
@@ -54,6 +55,14 @@ class CourseViewSet(viewsets.ModelViewSet):
 
         # Иначе — фильтруем по владельцу
         return Course.objects.filter(owner=user)
+
+    def perform_update(self, serializer):
+        # Сохраняем изменения в базе данных
+        course = serializer.save()
+
+        # Асинхронно отправляем письмо подписчику
+        send_course_update_information.delay(course.id)
+        return course
 
 
 class LessonCreateAPIView(generics.CreateAPIView):
