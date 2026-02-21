@@ -72,7 +72,7 @@ class Subscription(models.Model):
         blank=True,
         verbose_name="Курс подписки",
         help_text="Укажите курс подписки",
-        related_name="subscriptions"
+        related_name="subscriptions",
     )
 
     def __str__(self):

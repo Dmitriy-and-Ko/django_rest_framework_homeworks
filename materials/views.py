@@ -1,4 +1,3 @@
-
 from rest_framework import viewsets, generics
 from rest_framework.generics import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
@@ -57,6 +56,8 @@ class CourseViewSet(viewsets.ModelViewSet):
         return Course.objects.filter(owner=user)
 
     def perform_update(self, serializer):
+        """Метод perform_update осуществляет отправку писем об обновлении курса подписчикам"""
+
         # Сохраняем изменения в базе данных
         course = serializer.save()
 
