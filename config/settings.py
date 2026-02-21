@@ -165,6 +165,7 @@ CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL")
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND")
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 
+# Настройка для запуска периодической задачи
 CELERY_BEAT_SCHEDULE = {
     "deactivate_inactive_users": {
         "task": "materials.tasks.deactivate_inactive_users",
