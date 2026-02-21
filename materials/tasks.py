@@ -24,6 +24,6 @@ def send_course_update_information(course_id):
         send_mail(
             subject=f'Обновление курса {course.title}',
             message=f'В курсе {course.title} появились новые материалы!',
-            from_email='admin@.com',
+            from_email=EMAIL_HOST_USER,
             recipient_list=[email],
         )
